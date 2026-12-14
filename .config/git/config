@@ -1,0 +1,6 @@
+# Shared Git settings (tracked in ~/dotfiles).
+# Your name, email, credential helpers and safe.directory stay in ~/.gitconfig (not in git).
+[pull]
+	ff = only
+[core]
+	autocrlf = input

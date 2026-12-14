@@ -1,0 +1,11 @@
+# ~/.zshrc.local: secrets and machine-only settings. NOT in git.
+# install.sh copies this template to ~/.zshrc.local (mode 600). Fill in the values you need.
+# It is loaded at the end of ~/.zshrc, so it can also override anything there.
+
+# export OPENAI_API_KEY='...'
+# export GROK_API_KEY='...'
+# export AzureSpeech__Key='...'
+# export BWS_ACCESS_TOKEN='...'          # Bitwarden Secrets Manager
+# export NUGET_PUSH_SOURCE='https://<your-nuget-server>/repository/nuget-hosted'
+# export NUGET_PUSH_KEY='...'
+# alias dotnet-nuget-push="dotnet nuget push -s $NUGET_PUSH_SOURCE -k $NUGET_PUSH_KEY"

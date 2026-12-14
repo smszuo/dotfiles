@@ -1,0 +1,3 @@
+# Never commit these, even by mistake
+.zshrc.local
+.gitconfig

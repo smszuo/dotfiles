@@ -1,0 +1,19 @@
+# ~/.config/ghostty/config
+# ghostty +list-themes
+
+#theme = Ubuntu
+#font-size = 22
+#background-opacity = 0.96
+#background-blur = 10
+
+
+
+# Theme
+theme = Everforest Dark Hard
+font-size = 22
+font-family = JetBrains Mono
+background-opacity = 1.0
+window-padding-x = 12
+window-padding-y = 10
+cursor-style = bar
+cursor-style-blink = false
