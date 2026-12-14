@@ -1,0 +1,7 @@
+#!/bin/sh
+# Screenshot to the clipboard: start the Flameshot daemon, then the capture screen.
+# install.sh puts the AppImage in ~/.local/opt/flameshot/.
+app=$(ls -v "$HOME"/.local/opt/flameshot/Flameshot-*.AppImage | tail -n 1)
+"$app" &
+sleep 1
+"$app" gui --clipboard

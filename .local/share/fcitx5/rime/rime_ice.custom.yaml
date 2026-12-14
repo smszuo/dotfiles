@@ -1,0 +1,25 @@
+# Ubuntu 22.04 ships librime-lua 1.7.3, which is too old for rime-ice's Lua scripts.
+# This patch removes every lua_* component so plain pinyin works.
+# Delete this file after upgrading librime/librime-lua to get the Lua features back.
+patch:
+  engine/processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  engine/translators:
+    - punct_translator
+    - script_translator
+    - table_translator@custom_phrase
+    - table_translator@melt_eng
+    - table_translator@cn_en
+    - table_translator@radical_lookup
+  engine/filters:
+    - reverse_lookup_filter@radical_reverse_lookup
+    - simplifier@emoji
+    - simplifier@traditionalize
+    - uniquifier

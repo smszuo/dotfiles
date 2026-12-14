@@ -18,13 +18,10 @@ plugins=(git zsh-autosuggestions zsh-syntax-highlighting kubectl kubectx terrafo
 typeset -U path
 for dir in \
   /usr/share/safe-rm/bin \
-  $HOME/.pulumi/bin \
   $HOME/.dotnet/tools \
-  $HOME/.local/share/JetBrains/Toolbox/scripts \
-  $HOME/.yarn/bin \
-  $HOME/.aspire/bin \
-  $HOME/.opencode/bin \
   $HOME/.dotnetup \
+  $HOME/go/bin \
+  $HOME/.local/go/bin \
   $HOME/bin \
   $HOME/.local/bin
 do

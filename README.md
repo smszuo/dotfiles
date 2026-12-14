@@ -1,6 +1,6 @@
 # dotfiles
 
-My Ubuntu setup: zsh (oh-my-zsh + Powerlevel10k), tmux, Neovim (LazyVim), Ghostty, Yazi, Git and Claude Code.
+My Ubuntu setup: zsh (oh-my-zsh + Powerlevel10k), Herdr, Neovim, Ghostty, Yazi, Git, Claude Code and pi agent.
 
 ## New computer
 
@@ -11,15 +11,32 @@ git clone <this-repo-url> ~/dotfiles
 
 Then put your secrets in `~/.zshrc.local` and open a new terminal.
 
-`install.sh` is safe to run again. It:
+`install.sh` is safe to run again. It asks all its questions first, then runs on its own:
 
-1. installs packages with apt (zsh, tmux, bat, fzf, ripgrep, fd, zoxide, safe-rm, xclip), plus Neovim, oh-my-zsh, Powerlevel10k and the zsh plugins
-2. moves every config it replaces to `~/.dotfiles-backup/<date>/` (nothing is deleted)
-3. links every tracked file into `$HOME`, for example `~/.zshrc` → `~/dotfiles/.zshrc`
-4. asks for your Git name and email if they are not set
-5. makes zsh your login shell
+1. shows a checklist of tools (all selected): Space selects or unselects, Enter starts
+2. asks for your Git name and email if they are not set, then your sudo password once
+3. installs the core tools, always: zsh, oh-my-zsh, Powerlevel10k with MesloLGS NF fonts, zsh plugins, bat, fzf, ripgrep, fd, zoxide, safe-rm, xclip
+4. installs the tools you picked:
+   - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit
+   - **dev:** VS Code, Docker, AWS CLI, gh, glab, mitmproxy, DBeaver, Insomnia, Go (+ gopls, staticcheck), pnpm, .NET SDK + your dotnet global tools
+   - **net:** nmap, httping, traceroute, net-tools, tshark, sshfs, websocat, ngrok, devtunnel, mihomo
+   - **ai:** pi agent, agent-browser (with its Chrome), CC Switch
+   - **input:** fcitx5 + Rime with rime-ice 2026.06.30, plus your patch
+   - **apps:** Google Chrome, Bitwarden (desktop app), `bws`, Flameshot, Copiq, ClockAlarmApp, FSearch, LANDrop, chsrc, ncdu, ffmpeg
+5. moves every config it replaces to `~/.dotfiles-backup/<date>/` (nothing is deleted), then links every tracked file into `$HOME`, for example `~/.zshrc` → `~/dotfiles/.zshrc`
+6. makes zsh your login shell
 
-Only relink, with no sudo and no downloads: `./install.sh --link-only`
+When it finishes, log out and back in once. That makes zsh your shell and lets you run `docker` without sudo.
+
+Other ways to run it (`./install.sh --help` lists the tool names):
+
+```bash
+./install.sh --all            # every tool, no checklist
+./install.sh docker gh        # only these tools
+./install.sh --link-only      # only relink configs: no sudo, no downloads
+```
+
+If a tool fails (usually a slow GitHub download), the others still install. At the end, `install.sh` lists the failed tools and the command that retries only them. If GitHub is blocked, start your proxy and `export https_proxy=http://127.0.0.1:7890` first.
 
 ## Secrets stay out of this repo
 
@@ -34,6 +51,8 @@ A pre-commit hook runs [gitleaks](https://github.com/gitleaks/gitleaks) on stage
 ## Daily use
 
 The files in `~` are links into this repo, so when you edit `~/.zshrc`, the change shows up in `git status` here.
+
+One exception: fcitx5 replaces `~/.config/fcitx5/profile` when it saves, so that file is copied, not linked. After you change your input methods, copy it back: `cp ~/.config/fcitx5/profile ~/dotfiles/.config/fcitx5/`
 
 ```bash
 cd ~/dotfiles && git commit -am "Update zsh aliases" && git push   # this computer
@@ -53,4 +72,10 @@ cd ~/dotfiles && git add .config/foo/foo.toml && ./install.sh --link-only
 - `~/.ssh/config`: it has internal hostnames
 - VS Code settings: use the built-in Settings Sync
 - Claude Code `settings.json`: Claude rewrites it often, and it has work-specific rules
-- Language runtimes (nvm, pyenv, rust, bun, uv, dotnet): `.zshrc` loads each one only if it is installed
+- `~/.aws`: it has your AWS credentials and account settings. Run `aws configure sso` (or `aws configure`) on the new computer
+- `~/.local/share/DBeaverData`: it has your saved database connections and passwords
+- `~/.mitmproxy`: it has your mitmproxy CA private key. mitmproxy makes a new one on first run
+- `~/.config/mihomo`: it has your proxy subscription. Copy it over by hand
+- Copiq data: a new computer gets a new, empty database and its own API key. Put `OPENAI_API_KEY=...` in `~/.config/copiq.env` (mode 600)
+- ngrok and devtunnel logins: run `ngrok config add-authtoken <token>` and `devtunnel user login` on the new computer
+- Language runtimes (nvm, pyenv, rust, bun, uv): `.zshrc` loads each one only if it is installed. Go, pnpm and .NET are in `install.sh`
