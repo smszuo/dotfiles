@@ -10,7 +10,3 @@
 # export NUGET_PUSH_KEY='...'
 # alias dotnet-nuget-push="dotnet nuget push -s $NUGET_PUSH_SOURCE -k $NUGET_PUSH_KEY"
 
-# Used by ~/.pi/agent/models.json (pi agent)
-# export FLOXI_AI_ACCESS_KEY='...'
-# export PI_CC_SWITCH_DEEPSEEK_API_KEY='...'
-# export PI_ZHENGHUI_API_KEY='...'
