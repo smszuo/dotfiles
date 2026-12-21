@@ -95,3 +95,5 @@ fi
 # ---------------------------------------------------------------- local (not in git)
 # Secrets and machine-only settings. Template: ~/dotfiles/.zshrc.local.example
 [[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
+
+export HF_ENDPOINT=https://hf-mirror.com
