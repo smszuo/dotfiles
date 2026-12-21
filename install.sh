@@ -300,7 +300,9 @@ install_go() {
 install_pnpm() {
   installed pnpm && return 0
   # standalone build, no Node.js needed. .zshrc puts $PNPM_HOME (~/.local/share/pnpm) on PATH.
-  fetch_exe https://github.com/pnpm/pnpm/releases/latest/download/pnpm-linux-x64 "$HOME/.local/share/pnpm/pnpm"
+  # Since v12 the release asset is a .tar.gz that holds one `pnpm` binary.
+  mkdir -p "$HOME/.local/share/pnpm"
+  fetch_tgz https://github.com/pnpm/pnpm/releases/latest/download/pnpm-linux-x64.tar.gz "$HOME/.local/share/pnpm"
 }
 
 # Your global tools (package ids from `dotnet tool list -g`). Always the latest version.
@@ -543,7 +545,7 @@ if [[ $MODE != link ]]; then
   # Every question comes first, so the long part runs without you
   [[ $MODE == pick ]] && CHOSEN=$(pick_tools | tr '\n' ' ')
   check_names "$CHOSEN"
-  git_identity
+  [[ $MODE == names ]] || git_identity  # installing single tools doesn't need it
   step "sudo password (asked once, kept fresh until the end)"
   sudo -v
   while sleep 50; do sudo -n true; kill -0 $$ 2>/dev/null || exit; done 2>/dev/null &
