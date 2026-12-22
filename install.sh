@@ -28,17 +28,22 @@ TOOLS=(
   "aws|dev|AWS CLI v2"
   "gh|dev|GitHub CLI"
   "glab|dev|GitLab CLI"
+  "git-lfs|dev|Git LFS, large files in Git"
   "mitmproxy|dev|mitmproxy"
   "dbeaver|dev|DBeaver database tool"
   "insomnia|dev|Insomnia API client"
   "go|dev|Go + gopls, staticcheck"
   "pnpm|dev|pnpm"
+  "nvm|dev|nvm, Node.js version manager"
   "dotnet|dev|.NET SDK (LTS) + your dotnet global tools"
   "netutils|net|nmap httping traceroute net-tools tshark sshfs"
   "websocat|net|websocat, WebSocket client"
   "ngrok|net|ngrok tunnels"
   "devtunnel|net|Microsoft Dev Tunnels CLI"
   "mihomo|net|mihomo proxy core (config not included)"
+  "claude|ai|Claude Code"
+  "codegraph|ai|CodeGraph, code index for AI agents"
+  "rtk|ai|rtk, shortens command output for AI agents"
   "pi|ai|pi coding agent"
   "agent-browser|ai|agent-browser + Chrome for Testing"
   "cc-switch|ai|CC Switch, provider switcher for Claude Code"
@@ -265,6 +270,11 @@ install_glab() {
   install_deb "https://gitlab.com/gitlab-org/cli/-/releases/v$ver/downloads/glab_${ver}_linux_amd64.deb"
 }
 
+install_git_lfs() {
+  apt_install git-lfs
+  git lfs install  # adds the lfs filter to ~/.gitconfig (not to this repo)
+}
+
 install_mitmproxy() {
   installed mitmdump && return 0
   local ver=12.2.0  # shortcut: pinned, x86_64 only (apt has only 6.x); bump to upgrade
@@ -303,6 +313,14 @@ install_pnpm() {
   # Since v12 the release asset is a .tar.gz that holds one `pnpm` binary.
   mkdir -p "$HOME/.local/share/pnpm"
   fetch_tgz https://github.com/pnpm/pnpm/releases/latest/download/pnpm-linux-x64.tar.gz "$HOME/.local/share/pnpm"
+}
+
+install_nvm() {
+  # nvm is a shell function, not a command, so `installed` can't see it
+  if [[ -s $HOME/.nvm/nvm.sh ]]; then echo "    already installed"; return 0; fi
+  # official installer: https://github.com/nvm-sh/nvm. PROFILE=/dev/null: .zshrc already loads nvm.
+  local tag; tag=$(gh_tag nvm-sh/nvm)
+  fetch "https://raw.githubusercontent.com/nvm-sh/nvm/$tag/install.sh" | NVM_DIR="$HOME/.nvm" PROFILE=/dev/null bash
 }
 
 # Your global tools (package ids from `dotnet tool list -g`). Always the latest version.
@@ -366,6 +384,23 @@ install_mihomo() {
 }
 
 # ================================================================ AI agents
+# These three official installers put the binary in ~/.local/bin, without sudo.
+install_claude() {
+  installed claude && return 0
+  fetch https://claude.ai/install.sh | bash  # https://code.claude.com/docs/en/setup
+}
+
+install_codegraph() {
+  installed codegraph && return 0
+  # bundles its own Node.js into ~/.codegraph, so Node.js is not needed
+  fetch https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh
+}
+
+install_rtk() {
+  installed rtk && return 0
+  fetch https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
+}
+
 install_pi() {
   installed pi && return 0
   fetch https://pi.dev/install.sh | sh  # official installer; installs Node.js too if needed

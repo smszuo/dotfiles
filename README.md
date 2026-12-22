@@ -18,9 +18,9 @@ Then put your secrets in `~/.zshrc.local` and open a new terminal.
 3. installs the core tools, always: zsh, oh-my-zsh, Powerlevel10k with MesloLGS NF fonts, zsh plugins, bat, fzf, ripgrep, fd, zoxide, safe-rm, xclip
 4. installs the tools you picked:
    - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit
-   - **dev:** VS Code, Docker, AWS CLI, gh, glab, mitmproxy, DBeaver, Insomnia, Go (+ gopls, staticcheck), pnpm, .NET SDK + your dotnet global tools
+   - **dev:** VS Code, Docker, AWS CLI, gh, glab, git-lfs, mitmproxy, DBeaver, Insomnia, Go (+ gopls, staticcheck), pnpm, nvm, .NET SDK + your dotnet global tools
    - **net:** nmap, httping, traceroute, net-tools, tshark, sshfs, websocat, ngrok, devtunnel, mihomo
-   - **ai:** pi agent, agent-browser (with its Chrome), CC Switch
+   - **ai:** Claude Code, CodeGraph, rtk, pi agent, agent-browser (with its Chrome), CC Switch
    - **input:** fcitx5 + Rime with rime-ice 2026.06.30, plus your patch
    - **apps:** Google Chrome, Bitwarden (desktop app), `bws`, Flameshot, Copiq, ClockAlarmApp, FSearch, LANDrop, chsrc, ncdu, ffmpeg
 5. moves every config it replaces to `~/.dotfiles-backup/<date>/` (nothing is deleted), then links every tracked file into `$HOME`, for example `~/.zshrc` → `~/dotfiles/.zshrc`
@@ -78,4 +78,4 @@ cd ~/dotfiles && git add .config/foo/foo.toml && ./install.sh --link-only
 - `~/.config/mihomo`: it has your proxy subscription. Copy it over by hand
 - Copiq data: a new computer gets a new, empty database and its own API key. Put `OPENAI_API_KEY=...` in `~/.config/copiq.env` (mode 600)
 - ngrok and devtunnel logins: run `ngrok config add-authtoken <token>` and `devtunnel user login` on the new computer
-- Language runtimes (nvm, pyenv, rust, bun, uv): `.zshrc` loads each one only if it is installed. Go, pnpm and .NET are in `install.sh`
+- Language runtimes (pyenv, rust, bun, uv): `.zshrc` loads each one only if it is installed. Go, pnpm, nvm and .NET are in `install.sh`
