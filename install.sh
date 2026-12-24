@@ -231,8 +231,11 @@ install_lazygit() {
 install_atuin() {
   # it lives in ~/.atuin/bin, where `installed` doesn't look
   if [[ -x $HOME/.atuin/bin/atuin ]]; then echo "    already installed"; return 0; fi
-  # official binary-only installer. ATUIN_NO_MODIFY_PATH=1: .zshrc already loads atuin.
-  fetch https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh | ATUIN_NO_MODIFY_PATH=1 sh
+  # Not the official installer: its download never retries, so a dropped connection fails the install
+  local name tmp; name=atuin-$(uname -m)-unknown-linux-musl; tmp=$(mktemp -d)
+  fetch_tgz "https://github.com/atuinsh/atuin/releases/latest/download/$name.tar.gz" "$tmp"
+  install -D -m 755 "$tmp/$name/atuin" "$HOME/.atuin/bin/atuin"
+  rm -rf "$tmp"
 }
 
 # ================================================================ dev
