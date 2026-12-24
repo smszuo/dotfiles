@@ -1,0 +1,6 @@
+git:
+  diffRenderers:
+    # Default: beautiful side-by-side diff
+    - name: delta
+      type: stdinFilter
+      command: delta --dark --paging=never --line-numbers --side-by-side
