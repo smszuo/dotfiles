@@ -17,7 +17,7 @@ Then put your secrets in `~/.zshrc.local` and open a new terminal.
 2. asks for your Git name and email if they are not set, then your sudo password once
 3. installs the core tools, always: zsh, oh-my-zsh, Powerlevel10k with MesloLGS NF fonts, zsh plugins, bat, fzf, ripgrep, fd, zoxide, safe-rm, xclip
 4. installs the tools you picked:
-   - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit
+   - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit (with delta for diffs)
    - **dev:** VS Code, Docker, AWS CLI, gh, glab, git-lfs, mitmproxy, DBeaver, Insomnia, Go (+ gopls, staticcheck), pnpm, nvm, .NET SDK + your dotnet global tools
    - **net:** nmap, httping, traceroute, net-tools, tshark, sshfs, websocat, ngrok, devtunnel, mihomo
    - **ai:** Claude Code, CodeGraph, rtk, pi agent, agent-browser (with its Chrome), CC Switch

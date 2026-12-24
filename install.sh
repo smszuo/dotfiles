@@ -22,7 +22,7 @@ TOOLS=(
   "ghostty|terminal|Ghostty terminal + JetBrains Mono font"
   "herdr|terminal|Herdr, terminal workspace for AI agents"
   "nvim|terminal|Neovim, latest release"
-  "lazygit|terminal|lazygit, Git in the terminal"
+  "lazygit|terminal|lazygit, Git in the terminal + delta diffs"
   "vscode|dev|VS Code"
   "docker|dev|Docker Engine"
   "aws|dev|AWS CLI v2"
@@ -216,6 +216,10 @@ install_nvim() {
 }
 
 install_lazygit() {
+  if ! have delta; then  # .config/lazygit/config.yml shows diffs with it
+    local ver; ver=$(gh_tag dandavison/delta)  # .deb from GitHub: Ubuntu 22.04 has no apt package
+    install_deb "https://github.com/dandavison/delta/releases/download/$ver/git-delta_${ver}_amd64.deb"
+  fi
   installed lazygit && return 0
   local tag tmp; tag=$(gh_tag jesseduffield/lazygit); tmp=$(mktemp -d)
   fetch_tgz "https://github.com/jesseduffield/lazygit/releases/download/$tag/lazygit_${tag#v}_linux_x86_64.tar.gz" "$tmp"
