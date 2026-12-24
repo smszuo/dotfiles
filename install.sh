@@ -23,6 +23,7 @@ TOOLS=(
   "herdr|terminal|Herdr, terminal workspace for AI agents"
   "nvim|terminal|Neovim, latest release"
   "lazygit|terminal|lazygit, Git in the terminal + delta diffs"
+  "atuin|terminal|Atuin, searchable shell history (Ctrl-R)"
   "vscode|dev|VS Code"
   "docker|dev|Docker Engine"
   "aws|dev|AWS CLI v2"
@@ -225,6 +226,13 @@ install_lazygit() {
   fetch_tgz "https://github.com/jesseduffield/lazygit/releases/download/$tag/lazygit_${tag#v}_linux_x86_64.tar.gz" "$tmp"
   install -m 755 "$tmp/lazygit" "$HOME/.local/bin/lazygit"
   rm -rf "$tmp"
+}
+
+install_atuin() {
+  # it lives in ~/.atuin/bin, where `installed` doesn't look
+  if [[ -x $HOME/.atuin/bin/atuin ]]; then echo "    already installed"; return 0; fi
+  # official binary-only installer. ATUIN_NO_MODIFY_PATH=1: .zshrc already loads atuin.
+  fetch https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh | ATUIN_NO_MODIFY_PATH=1 sh
 }
 
 # ================================================================ dev

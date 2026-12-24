@@ -23,7 +23,8 @@ for dir in \
   $HOME/go/bin \
   $HOME/.local/go/bin \
   $HOME/bin \
-  $HOME/.local/bin
+  $HOME/.local/bin \
+  $HOME/.atuin/bin
 do
   [[ -d $dir ]] && path=($dir $path)
 done
@@ -88,6 +89,9 @@ if [[ $- == *i* ]] && (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh)"
   alias cd=z
 fi
+
+# Shell history search (Ctrl-R, Up). Keep it after oh-my-zsh, which binds the same keys.
+[[ $- == *i* ]] && (( $+commands[atuin] )) && eval "$(atuin init zsh)"
 
 # Bitwarden desktop SSH agent
 [[ -S $HOME/.bitwarden-ssh-agent.sock ]] && export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"

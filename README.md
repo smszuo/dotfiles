@@ -17,7 +17,7 @@ Then put your secrets in `~/.zshrc.local` and open a new terminal.
 2. asks for your Git name and email if they are not set, then your sudo password once
 3. installs the core tools, always: zsh, oh-my-zsh, Powerlevel10k with MesloLGS NF fonts, zsh plugins, bat, fzf, ripgrep, fd, zoxide, safe-rm, xclip
 4. installs the tools you picked:
-   - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit (with delta for diffs)
+   - **terminal:** Ghostty (with JetBrains Mono), Herdr, Neovim, lazygit (with delta for diffs), Atuin
    - **dev:** VS Code, Docker, AWS CLI, gh, glab, git-lfs, mitmproxy, DBeaver, Insomnia, Go (+ gopls, staticcheck), pnpm, nvm, .NET SDK + your dotnet global tools
    - **net:** nmap, httping, traceroute, net-tools, tshark, sshfs, websocat, ngrok, devtunnel, mihomo
    - **ai:** Claude Code, CodeGraph, rtk, pi agent, agent-browser (with its Chrome), CC Switch
@@ -77,5 +77,6 @@ cd ~/dotfiles && git add .config/foo/foo.toml && ./install.sh --link-only
 - `~/.mitmproxy`: it has your mitmproxy CA private key. mitmproxy makes a new one on first run
 - `~/.config/mihomo`: it has your proxy subscription. Copy it over by hand
 - Copiq data: a new computer gets a new, empty database and its own API key. Put `OPENAI_API_KEY=...` in `~/.config/copiq.env` (mode 600)
+- `~/.atuin/data`: it has your shell history, agent threads and sync key. Run `atuin setup` once on the new computer to import its history and connect your AI agents
 - ngrok and devtunnel logins: run `ngrok config add-authtoken <token>` and `devtunnel user login` on the new computer
 - Language runtimes (pyenv, rust, bun, uv): `.zshrc` loads each one only if it is installed. Go, pnpm, nvm and .NET are in `install.sh`
