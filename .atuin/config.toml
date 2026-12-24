@@ -1,0 +1,10 @@
+# Only the settings that differ from the defaults. Every option: atuin default-config
+search_mode = "daemon-fuzzy"
+enter_accept = true  # Enter runs the selected command, Tab lets you edit it first
+
+[daemon]
+enabled = true
+autostart = true
+
+[threads]
+enabled = true  # also save AI agent sessions (needs the daemon)
